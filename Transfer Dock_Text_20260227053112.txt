@@ -1,0 +1,198 @@
+index.html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Untukmu</title>
+    <style>
+        :root {
+            --pink-soft: #ffafbd;
+            --pink-deep: #ffc3a0;
+            --text-color: #4a4a4a;
+            --accent-color: #d63384;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--pink-soft), var(--pink-deep));
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animasi Hati Berjatuhan */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 20px;
+            user-select: none;
+            animation: fall linear forwards;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .slider-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            perspective: 1000px;
+            z-index: 10;
+        }
+
+        .card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-sizing: border-box;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            text-align: center;
+            border: 2px solid white;
+        }
+
+        .card h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            line-height: 1.2;
+        }
+
+        .card p {
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Efek Tumpukan */
+        .card:not(.active) {
+            opacity: 0;
+            transform: translateY(30px) scale(0.8) rotate(-5deg);
+            pointer-events: none;
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotate(0deg);
+            z-index: 10;
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: -60px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="myAudio" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="slider-container" onclick="nextCard()">
+        
+        <div class="card active">
+            <span class="icon">✨</span>
+            <h2>Hai Gantengku! ❤️</h2>
+            <p>Cuma mau bilang semangat ya buat hari ini.</p>
+        </div>
+
+        <div class="card">
+            <span class="icon">🌈</span>
+            <h2>Lancar Terus!</h2>
+            <p>Semoga semua urusan kamu hari ini dipermudah dan dilancarkan yaa.</p>
+        </div>
+
+        <div class="card">
+            <span class="icon">🦾</span>
+            <h2>You Can Do It!</h2>
+            <p>Apapun yang kamu kerjain, aku yakin kamu pasti bisa kasih yang terbaik.</p>
+        </div>
+
+        <div class="card">
+            <span class="icon">💌</span>
+            <h2>Satu Lagi...</h2>
+            <p>Semangatt teruss yaa sayang.</p>
+        </div>
+
+        <div class="card">
+            <span class="icon">💕</span>
+            <h2>Love You!</h2>
+            <p>I'm so proud of you. I love you so much! 🫶🏼</p>
+        </div>
+
+        <div class="instruction">Klik kartu ini ya ✨</div>
+    </div>
+
+    <script>
+        let currentCard = 0;
+        const cards = document.querySelectorAll('.card');
+        const audio = document.getElementById('myAudio');
+
+        function nextCard() {
+            // Putar musik saat klik pertama
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Audio play blocked"));
+            }
+
+            // Ganti kartu
+            cards[currentCard].classList.remove('active');
+            currentCard = (currentCard + 1) % cards.length;
+            cards[currentCard].classList.add('active');
+            
+            // Efek hati
+            createHeart();
+        }
+
+        function createHeart() {
+            for(let i=0; i<6; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-20px';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.opacity = Math.random();
+                document.body.appendChild(heart);
+                
+                setTimeout(() => { heart.remove(); }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
